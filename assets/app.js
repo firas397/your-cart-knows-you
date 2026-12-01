@@ -75,8 +75,10 @@
         (best && cfg.countdown ? '<span class="clockchip sm">Ends in <b class="clk">' + fmt(secsLeft) + '</b></span>' : '') +
         (best && cfg.viewers ? '<span class="views sm"><span class="dot"></span>14 people are viewing this</span>' : '') + '</button>' + btn + '</div>';
     }).join('');
-    return '<section class="hero"><h1>Autumn sale</h1><p>Up to 23% off selected items. Buy 2 items and save 5 TND, buy 3 or more and save 10 TND.' +
-      (cfg.feeUpfront ? ' Every order includes a 7 TND service fee.' : '') + '</p><p class="hint">Choose anything you like within 100 TND.</p></section><div class="pgrid" id="pgrid">' + cards + '</div>' + cartBar();
+    return '<section class="hero"><h1>Autumn sale</h1><p>' +
+      (id === 'A' ? 'Up to 23% off selected items. Buy 2 items and save 5 TND, buy 3 or more and save 10 TND.' : '') +
+      (cfg.feeUpfront ? ' Every order includes a 7 TND service fee.' : '') +
+      '</p><p class="hint">Choose anything you like within 100 TND.</p></section><div class="pgrid" id="pgrid">' + cards + '</div>' + cartBar();
   }
   function view() {
     if (step === 0) return shop();
