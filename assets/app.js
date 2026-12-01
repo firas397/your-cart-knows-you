@@ -84,7 +84,7 @@ function reviewsHTML(p, full) {
       var act = inCart(p.id) ? '<button class="btn ghost" data-go="remove" data-pid="' + p.id + '">Remove from cart</button>'
         : canAdd(p.id) ? '<button class="btn" data-go="add" data-pid="' + p.id + '">Add to cart</button>' : '<button class="btn" disabled>Over your budget</button>';
       return '<div class="prod">' + photo(p, true) + '<div><h1>' + p.name + '</h1>' +
-        '<p class="muted">' + p.d + '</p><p class="price" id="price">' + priceHTML(p) + '</p>' +
+        '<p class="muted">' + p.d + '</p><p class="price" id="price">' + priceHTML(p) + '</p>' + reviewsHTML(p, true) +
         (best && cfg.countdown ? '<p class="clockchip">Offer ends in <b class="clk">' + fmt(secsLeft) + '</b></p>' : '') +
         (best && cfg.viewers ? '<p class="views" id="views"><span class="dot"></span>14 people are viewing this</p>' : '') + act +
         '<button class="link" data-go="close">Back to shop</button></div></div>';
@@ -94,7 +94,7 @@ function reviewsHTML(p, full) {
       var btn = inc ? '<button class="btn sm ghost" data-go="remove" data-pid="' + p.id + '">Remove</button>'
         : canAdd(p.id) ? '<button class="btn sm" data-go="add" data-pid="' + p.id + '">Add to cart</button>' : '<button class="btn sm" disabled>Over budget</button>';
       return '<div class="pcard' + (inc ? ' in' : '') + '"><button class="po" data-go="open" data-id="' + p.id + '">' + photo(p, false) +
-        '<b>' + p.name + '</b><span class="pp">' + priceHTML(p) + '</span>' + (best && id === 'A' ? '<span class="tag dark">Best seller</span>' : '') +
+        '<b>' + p.name + '</b><span class="pp">' + priceHTML(p) + '</span>' + reviewsHTML(p, false) + (best && id === 'A' ? '<span class="tag dark">Best seller</span>' : '') +
         (best && cfg.countdown ? '<span class="clockchip sm">Ends in <b class="clk">' + fmt(secsLeft) + '</b></span>' : '') +
         (best && cfg.viewers ? '<span class="views sm"><span class="dot"></span>14 people are viewing this</span>' : '') + '</button>' + btn + '</div>';
     }).join('');
