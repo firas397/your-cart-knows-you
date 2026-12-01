@@ -49,7 +49,7 @@
   }
   function inCart(i) { return sel.items.indexOf(i) > -1; }
   function canAdd(i) { return K.fits(sel.items.concat([i])); }
-  function priceHTML(p) { return tnd(p.price) + (p.was ? ' <s class="was">' + tnd(p.was) + '</s> <span class="tag">-' + Math.round(100 - 100 * p.price / p.was) + '%</span>' : ''); }
+  function priceHTML(p) { return tnd(p.price) + (p.was && id === 'A' ? ' <s class="was">' + tnd(p.was) + '</s> <span class="tag">-' + Math.round(100 - 100 * p.price / p.was) + '%</span>' : ''); }
   function cartBar() {
     var c = K.calc(sel), n = sel.items.length, amt = cfg.feeUpfront ? c.subtotal + c.fee : c.subtotal;
     return '<div class="cbar"><div><b id="cbn">' + n + ' item' + (n === 1 ? '' : 's') + '</b><span id="cbt"> · ' + (cfg.feeUpfront ? 'Total ' : '') + tnd(n ? amt : 0) + (cfg.feeUpfront && n ? ' incl. 7 TND service fee' : '') + '</span></div>' +
