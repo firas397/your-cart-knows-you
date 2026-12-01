@@ -50,6 +50,29 @@
   function inCart(i) { return sel.items.indexOf(i) > -1; }
   function canAdd(i) { return K.fits(sel.items.concat([i])); }
   function priceHTML(p) { return tnd(p.price) + (p.was && id === 'A' ? ' <s class="was">' + tnd(p.was) + '</s> <span class="tag">-' + Math.round(100 - 100 * p.price / p.was) + '%</span>' : ''); }
+   var REVIEWS = {
+  earbuds: { r: 4.8, n: 2143, t: ['Great sound for the price.', 'Battery lasts all week.'] },
+  cable:   { r: 4.6, n: 812,  t: ['Charges fast and feels solid.', 'Still like new after months.'] },
+  tips:    { r: 4.5, n: 390,  t: ['Much better seal than the default ones.', 'Very comfortable.'] },
+  stand:   { r: 4.7, n: 604,  t: ['Sturdy and folds flat.', 'Perfect for video calls.'] },
+  clean:   { r: 4.4, n: 275,  t: ['Cleaned my case in two minutes.', 'Small but useful.'] },
+  org:     { r: 4.3, n: 198,  t: ['Finally no tangled cables.', 'Good value.'] },
+  pouch:   { r: 4.6, n: 456,  t: ['Fits everything I need.', 'Zip is strong.'] },
+  wipes:   { r: 4.5, n: 733,  t: ['Streak free screen.', 'Good for the whole pack price.'] },
+  lamp:    { r: 4.7, n: 521,  t: ['Warm light, looks great on my desk.', 'Dimming is smooth.'] },
+  bottle:  { r: 4.8, n: 967,  t: ['Cold all day, no leaks.', 'Solid quality.'] },
+  phones:  { r: 4.6, n: 1380, t: ['Battery lasts forever.', 'Comfortable for long sessions.'] },
+  speaker: { r: 4.5, n: 842,  t: ['Loud for its size.', 'Survived the pool.'] },
+  bag:     { r: 4.7, n: 359,  t: ['Roomy and looks premium.', 'Great for weekend trips.'] }
+};
+function stars(r) { var k = Math.round(r); return '★★★★★'.slice(0, k) + '☆☆☆☆☆'.slice(0, 5 - k); }
+function reviewsHTML(p, full) {
+  var v = REVIEWS[p.id];
+  if (id !== 'A' || !v) return '';
+  var line = '<span class="rate">' + stars(v.r) + ' ' + v.r.toFixed(1) + ' (' + v.n + ')</span>';
+  if (!full) return line;
+  return line + '<div class="revs">' + v.t.map(function (x) { return '<p class="rev">“' + x + '”</p>'; }).join('') + '</div>';
+}
   function cartBar() {
     var c = K.calc(sel), n = sel.items.length, amt = cfg.feeUpfront ? c.subtotal + c.fee : c.subtotal;
     return '<div class="cbar"><div><b id="cbn">' + n + ' item' + (n === 1 ? '' : 's') + '</b><span id="cbt"> · ' + (cfg.feeUpfront ? 'Total ' : '') + tnd(n ? amt : 0) + (cfg.feeUpfront && n ? ' incl. 7 TND service fee' : '') + '</span></div>' +
@@ -71,7 +94,7 @@
       var btn = inc ? '<button class="btn sm ghost" data-go="remove" data-pid="' + p.id + '">Remove</button>'
         : canAdd(p.id) ? '<button class="btn sm" data-go="add" data-pid="' + p.id + '">Add to cart</button>' : '<button class="btn sm" disabled>Over budget</button>';
       return '<div class="pcard' + (inc ? ' in' : '') + '"><button class="po" data-go="open" data-id="' + p.id + '">' + photo(p, false) +
-        '<b>' + p.name + '</b><span class="pp">' + priceHTML(p) + '</span>' + (best ? '<span class="tag dark">Best seller</span>' : '') +
+        '<b>' + p.name + '</b><span class="pp">' + priceHTML(p) + '</span>' + (best && id === 'A' ? '<span class="tag dark">Best seller</span>' : '') +
         (best && cfg.countdown ? '<span class="clockchip sm">Ends in <b class="clk">' + fmt(secsLeft) + '</b></span>' : '') +
         (best && cfg.viewers ? '<span class="views sm"><span class="dot"></span>14 people are viewing this</span>' : '') + '</button>' + btn + '</div>';
     }).join('');
