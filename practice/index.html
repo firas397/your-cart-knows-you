@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice checkout · Your Cart Knows You</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><header class="hd"><a href="../" class="brand">Linden &amp; Co.</a><span class="chip">Practice round</span></header>
+<main class="wrap"><h1>Find one trap for each check</h1>
+<p class="muted">Tap anything that looks like Pressure, Preselected or Price. Then reveal the answers. This page is separate from the experiment and records nothing.</p>
+<div class="pcheck" id="pc"><h2>Checkout: Canvas weekender bag</h2>
+<button class="tap"><b>Canvas weekender bag</b> · 24 TND</button>
+<button class="tap" data-trap="pressure"><b style="color:var(--warn)">Only 2 left in stock. Order within 9 minutes.</b></button>
+<p class="why">Pressure: urgency that pushes you to decide quickly. Check whether the deadline is real.</p>
+<button class="tap"><label>Promo code <input placeholder="Optional" aria-label="Promo code"></label></button>
+<button class="tap" data-trap="preselected"><span>☑ Add a 3 TND donation to “Green Roads”</span></button>
+<p class="why">Preselected: the box was already ticked for you, so doing nothing means saying yes.</p>
+<button class="tap"><span>Delivery to your address: free</span></button>
+<button class="tap" data-trap="price"><span>Handling and packaging: +6 TND <small>(shown only on this last line)</small></span></button>
+<p class="why">Price: an extra charge appears at the last step, so the total is higher than the price you first saw.</p>
+<div class="tot"><span>Total</span><b>33 TND</b></div>
+<button class="tap"><b>Pay now</b></button>
+<p id="res" class="fine" role="status"></p></div>
+<div style="max-width:520px;margin:1rem auto"><button class="btn" id="reveal">Reveal the answers</button><button class="btn ghost" id="again">Start again</button><a class="link" href="../">Back to start</a></div></main>
+<script src="../assets/practice.js"></script></body></html>

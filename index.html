@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Cart Knows You</title><meta name="theme-color" content="#17352c"><link rel="stylesheet" href="assets/style.css"></head>
+<body><main class="wrap landing"><p class="muted">A classroom experiment on checkout design</p>
+<h1 style="font-size:2.4rem">Your Cart Knows You</h1>
+<p class="muted">A fake store with 100 TND of pretend money. No real data, nothing saved, nothing sent.</p>
+<div class="cards">
+<section class="card"><h2>Store A</h2><p class="muted">Left half of the room.</p><div class="qr" id="qa">QR code not generated yet. See README.</div><p class="url" id="ua">store-a/</p><a class="btn" href="store-a/">Open Store A</a></section>
+<section class="card"><h2>Store B</h2><p class="muted">Right half of the room.</p><div class="qr" id="qb">QR code not generated yet. See README.</div><p class="url" id="ub">store-b/</p><a class="btn" href="store-b/">Open Store B</a></section></div>
+<section class="card"><h2>Practice round</h2><p class="muted">Find one trap for each check: Pressure, Preselected, Price.</p><a class="btn ghost" href="practice/">Open practice checkout</a></section></main>
+<script src="assets/config.js"></script><script>
+(function(){var base=(window.CONFIG.BASE_URL||'').replace(/\/?$/,'/');
+[['a','store-a/'],['b','store-b/']].forEach(function(p){
+ if(window.CONFIG.BASE_URL)document.getElementById('u'+p[0]).textContent=base+p[1];
+ var im=new Image();im.alt='QR code for Store '+p[0].toUpperCase();im.onload=function(){var q=document.getElementById('q'+p[0]);q.textContent='';q.appendChild(im);};im.src='assets/qr-store-'+p[0]+'.svg';});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});})();
+</script></body></html>
